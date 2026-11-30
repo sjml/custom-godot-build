@@ -17,6 +17,9 @@ pushd godot-source
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
   done
+  for p in ../patches/*; do
+    patch -p1 < $p
+  done
 
   scons platform=linuxbsd arch=$BUILD_ARCH target=template_release production=yes lto=none accesskit=no angle=no
   scons platform=linuxbsd arch=$BUILD_ARCH target=template_debug   production=yes lto=none accesskit=no angle=no

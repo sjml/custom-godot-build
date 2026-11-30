@@ -1,0 +1,69 @@
+# from https://github.com/godotengine/godot-proposals/issues/5289#issuecomment-3193829422
+---
+ scene/main/canvas_item.cpp | 19 +++++++++++++++++++
+ scene/main/canvas_item.h   |  8 ++++++--
+ 2 files changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/scene/main/canvas_item.cpp b/scene/main/canvas_item.cpp
+index 39f629f5240c..ee8abe65eb3b 100644
+--- a/scene/main/canvas_item.cpp
++++ b/scene/main/canvas_item.cpp
+@@ -51,6 +51,20 @@ bool CanvasItem::_edit_is_selected_on_click(const Point2 &p_point, double p_tole
+ 		return p_point.length() < p_tolerance;
+ 	}
+ }
++
++bool CanvasItem::_edit_use_rect() const {
++	bool ret = false;
++	GDVIRTUAL_CALL(_is_using_edit_rect, ret);
++
++	return ret;
++}
++
++Rect2 CanvasItem::_edit_get_rect() const {
++	Rect2 ret = Rect2();
++	GDVIRTUAL_CALL(_get_edit_rect, ret);
++
++	return ret;
++}
+ #endif // DEBUG_ENABLED
+
+ #ifdef TOOLS_ENABLED
+@@ -1296,6 +1310,11 @@ PackedStringArray CanvasItem::get_configuration_warnings() const {
+ void CanvasItem::_bind_methods() {
+ 	ClassDB::bind_method(D_METHOD("_top_level_raise_self"), &CanvasItem::_top_level_raise_self);
+
++#ifdef DEBUG_ENABLED
++	GDVIRTUAL_BIND(_is_using_edit_rect);
++	GDVIRTUAL_BIND(_get_edit_rect);
++#endif // DEBUG_ENABLED
++
+ #ifdef TOOLS_ENABLED
+ 	ClassDB::bind_method(D_METHOD("_edit_set_state", "state"), &CanvasItem::_edit_set_state);
+ 	ClassDB::bind_method(D_METHOD("_edit_get_state"), &CanvasItem::_edit_get_state);
+diff --git a/scene/main/canvas_item.h b/scene/main/canvas_item.h
+index 14e11a97686f..767095086bee 100644
+--- a/scene/main/canvas_item.h
++++ b/scene/main/canvas_item.h
+@@ -195,6 +195,10 @@ class CanvasItem : public Node {
+
+ 	GDVIRTUAL0(_draw)
+
++#ifdef DEBUG_ENABLED
++	GDVIRTUAL0RC(bool, _is_using_edit_rect)
++	GDVIRTUAL0RC(Rect2, _get_edit_rect)
++#endif // DEBUG_ENABLED
+ public:
+ 	enum {
+ 		NOTIFICATION_TRANSFORM_CHANGED = SceneTree::NOTIFICATION_TRANSFORM_CHANGED, //unique
+@@ -245,8 +249,8 @@ class CanvasItem : public Node {
+ 	virtual bool _edit_is_selected_on_click(const Point2 &p_point, double p_tolerance) const;
+
+ 	// Used to resize/move the node.
+-	virtual bool _edit_use_rect() const { return false; } // Maybe replace with _edit_get_editmode().
+-	virtual Rect2 _edit_get_rect() const { return Rect2(0, 0, 0, 0); }
++	virtual bool _edit_use_rect() const;
++	virtual Rect2 _edit_get_rect() const;
+ #endif // DEBUG_ENABLED
+
+ 	void update_draw_order();

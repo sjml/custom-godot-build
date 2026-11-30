@@ -7,18 +7,31 @@ cd "$(dirname "$0")"
 GODOT_COMMIT=$(jq -r '.godot_commit' config.json)
 EMSCRIPTEN_VERSION=$(jq -r '.emscripten_version' config.json)
 
-# if there's more than 3 PRs getting patched in,
-#   just hash them so the filename doesn't get too long
-NUM_PULLS=$(jq -r '.pulls | length' config.json)
-if [ "$NUM_PULLS" -eq 0 ]; then
+
+PATCHES=()
+
+while read -r pr; do
+  PATCHES+=("pr${pr}")
+done < <(jq -r '.pulls[]' config.json)
+
+for p in patches/*; do
+  PATCH_NAME="${p##*/}"
+  PATCHES+=("${PATCH_NAME%.*}")
+done
+
+NUM_PATCHES=${#PATCHES[@]}
+
+if [ "$NUM_PATCHES" -eq 0 ]; then
   PATCHES="nopatches"
-elif [ "$NUM_PULLS" -le 3 ]; then
-  PATCHES=$(jq -r '.pulls | map("pr" + tostring) | join("+")' config.json)
+elif [ "$NUM_PATCHES" -le 3 ]; then
+  PATCHES=$(IFS=+; echo "${PATCHES[*]}")
 else
-  PATCH_HASH=$(jq -r '.pulls | map(tostring) | join(",")' config.json | sha256sum | cut -c1-8)
-  PATCHES="prhash${PATCH_HASH}"
+	# if there's more than 3 patches,
+	#   just hash them so the filename doesn't get too long
+  PATCH_HASH=$(printf '%s\n' "${PATCHES[@]}" | sha256sum | cut -c1-8)
+  PATCHES="phash${PATCH_HASH}"
 fi
 
 ZIP_NAME="godot-custom-${GODOT_COMMIT}+${PATCHES}-emsdk${EMSCRIPTEN_VERSION}"
 
-echo $ZIP_NAME
+echo "$ZIP_NAME"

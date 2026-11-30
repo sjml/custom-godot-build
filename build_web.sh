@@ -26,6 +26,9 @@ pushd godot-source
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
   done
+  for p in ../patches/*; do
+    patch -p1 < $p
+  done
 
   scons platform=web target=template_release dev_mode=yes debug_symbols=no dlink_enabled=yes threads=no
   scons platform=web target=template_debug dev_mode=yes debug_symbols=no dlink_enabled=yes threads=no

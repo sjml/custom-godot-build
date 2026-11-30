@@ -18,6 +18,9 @@ pushd godot-source
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
   done
+  for p in ../patches/*; do
+    patch -p1 < $p
+  done
 
   # build mac editor (just for me, so things I don't use disabled and only arm64)
   scons platform=macos arch=arm64 target=editor production=yes metal=yes vulkan=no accesskit=no angle=no debug_symbols=yes
