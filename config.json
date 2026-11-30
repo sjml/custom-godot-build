@@ -3,5 +3,8 @@
     "pulls": [
         125865
     ],
+    "patches": [
+        "patches/edit_rect.patch"
+    ],
     "emscripten_version": "6.0.12"
 }

@@ -14,10 +14,10 @@ while read -r pr; do
   PATCHES+=("pr${pr}")
 done < <(jq -r '.pulls[]' config.json)
 
-for p in patches/*; do
-  PATCH_NAME="${p##*/}"
+while read -r patchfile; do
+  PATCH_NAME="${patchfile##*/}"
   PATCHES+=("${PATCH_NAME%.*}")
-done
+done < <(jq -r '.patches[]' config.json)
 
 NUM_PATCHES=${#PATCHES[@]}
 

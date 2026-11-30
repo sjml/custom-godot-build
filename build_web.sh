@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 
 GODOT_COMMIT=$(jq --raw-output '.godot_commit' ./config.json)
 PULL_PATCHES=$(jq --raw-output '.pulls[]' ./config.json)
+FILE_PATCHES=$(jq --raw-output '.patches[]' ./config.json)
 EMSCRIPTEN_VERSION=$(jq --raw-output '.emscripten_version' ./config.json)
 
 git clone https://github.com/emscripten-core/emsdk
@@ -26,8 +27,8 @@ pushd godot-source
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
   done
-  for p in ../patches/*; do
-    patch -p1 < $p
+  for p in $FILE_PATCHES; do
+    patch -p1 < ../$p
   done
 
   scons platform=web target=template_release dev_mode=yes debug_symbols=no dlink_enabled=yes threads=no

@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 
 GODOT_COMMIT=$(jq --raw-output '.godot_commit' ./config.json)
 PULL_PATCHES=$(jq --raw-output '.pulls[]' ./config.json)
+FILE_PATCHES=$(jq --raw-output '.patches[]' ./config.json)
 
 GODOT_SOURCE_URL="https://github.com/godotengine/godot/archive/${GODOT_COMMIT}.tar.gz"
 
@@ -17,8 +18,8 @@ pushd godot-source
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
   done
-  for p in ../patches/*; do
-    patch -p1 < $p
+  for p in $FILE_PATCHES; do
+    patch -p1 < ../$p
   done
 
   scons platform=linuxbsd arch=$BUILD_ARCH target=template_release production=yes lto=none accesskit=no angle=no
