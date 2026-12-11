@@ -1,10 +1,8 @@
 {
-    "godot_commit": "ed1daf0bf",
+    "godot_commit": "6b1d992",
     "pulls": [
         125865
     ],
-    "patches": [
-        "patches/edit_rect.patch"
-    ],
+    "patches": [],
     "emscripten_version": "6.0.12"
 }
