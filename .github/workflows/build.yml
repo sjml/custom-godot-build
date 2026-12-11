@@ -160,6 +160,7 @@ jobs:
           echo "ARCHIVE_NAME=$ARCHIVE_NAME" >> "$GITHUB_ENV"
 
           cp config.json build/config.json
+          chmod +x build/godot.linuxbsd.editor.* build/templates/linux_*
           tar -czf "$ARCHIVE_NAME" -C build .
 
           {
