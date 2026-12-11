@@ -22,6 +22,9 @@ pushd godot-source
     patch -p1 < ../$p
   done
 
+  # build the editor too, for automated export stuff in Github CI later
+  scons platform=linuxbsd arch=$BUILD_ARCH target=editor production=yes lto=none accesskit=no angle=no debug_symbols=yes
+
   scons platform=linuxbsd arch=$BUILD_ARCH target=template_release production=yes lto=none accesskit=no angle=no
   scons platform=linuxbsd arch=$BUILD_ARCH target=template_debug   production=yes lto=none accesskit=no angle=no
   strip bin/godot.*
@@ -29,6 +32,8 @@ popd # godot-source
 
 mkdir -p build
 pushd build
+  cp ../godot-source/bin/godot.linuxbsd.editor.$BUILD_ARCH ./
+
   mkdir -p templates
   cp ../godot-source/bin/godot.linuxbsd.template_release.$BUILD_ARCH ./templates/linux_release.$BUILD_ARCH
   cp ../godot-source/bin/godot.linuxbsd.template_debug.$BUILD_ARCH   ./templates/linux_debug.$BUILD_ARCH
