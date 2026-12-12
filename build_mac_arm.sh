@@ -15,6 +15,10 @@ mkdir -p godot-source
 curl -Ls "$GODOT_SOURCE_URL" | tar xz --strip-components=1 -C godot-source
 
 pushd godot-source
+  python ./misc/scripts/install_angle.py
+	python3 ./misc/scripts/install_accesskit.py
+	sh misc/scripts/install_vulkan_sdk_macos.sh
+
   for p in $PULL_PATCHES; do
     curl -L https://github.com/godotengine/godot/pull/$p.diff -o $p.diff
     patch -p1 < $p.diff
@@ -24,11 +28,11 @@ pushd godot-source
   done
 
   # build mac editor (just for me, so things I don't use disabled and only arm64)
-  scons platform=macos arch=arm64 target=editor production=yes metal=yes vulkan=no accesskit=no angle=no debug_symbols=yes
+  scons platform=macos arch=arm64 target=editor production=yes metal=yes debug_symbols=yes
 
   # build export templates for mac
-  scons platform=macos arch=arm64 target=template_release production=yes metal=yes vulkan=no accesskit=no angle=no
-  scons platform=macos arch=arm64 target=template_debug   production=yes metal=yes vulkan=no accesskit=no angle=no
+  scons platform=macos arch=arm64 target=template_release production=yes metal=yes
+  scons platform=macos arch=arm64 target=template_debug   production=yes metal=yes
   strip bin/godot.*
 popd # godot-source
 
