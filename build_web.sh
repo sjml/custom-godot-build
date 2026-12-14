@@ -47,7 +47,7 @@ pushd godot-source
     git clone "$repo" "$dst"
     git -C "$dst" checkout --detach "$commit"
     if [[ "$has_submodules" == "true" ]]; then
-      git -C "$dest" submodule update --init --recursive
+      git -C "$dst" submodule update --init --recursive
     fi
   done
 

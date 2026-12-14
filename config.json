@@ -6,8 +6,9 @@
 		"patches": [],
 		"checkouts": {
 			"modules/sqlite": {
+				"label": "godot-sqlite",
 				"repo": "https://github.com/sjml/godot-sqlite-module",
-				"commit": "257f7d7",
+				"commit": "38937a6",
 				"has_submodules": true
 			}
 		},

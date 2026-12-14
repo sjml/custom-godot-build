@@ -13,7 +13,7 @@ jobs:
     - uses: actions/checkout@v7
     - name: Install Prerequisites
       run: |
-        brew install scons
+        brew install scons bash
     - name: Run Mac (arm) Build
       run: |
         ./build_mac_arm.sh
