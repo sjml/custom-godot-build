@@ -51,18 +51,18 @@ pushd godot-source
     fi
   done
 
-  scons platform=web target=template_release dev_mode=yes debug_symbols=no dlink_enabled=yes threads=no
-  scons platform=web target=template_debug dev_mode=yes debug_symbols=no dlink_enabled=yes threads=no
+  scons platform=web target=template_release dev_mode=yes debug_symbols=no threads=no
+  scons platform=web target=template_debug dev_mode=yes debug_symbols=no threads=no
 popd # godot-source
 
 mkdir -p build
 pushd build
   mkdir -p templates
-  cp ../godot-source/bin/godot.web.template_debug.wasm32.nothreads.dlink.zip   ./templates/web_dlink_nothreads_debug.zip
-  cp ../godot-source/bin/godot.web.template_release.wasm32.nothreads.dlink.zip ./templates/web_dlink_nothreads_release.zip
+  cp ../godot-source/bin/godot.web.template_debug.wasm32.nothreads.zip   ./templates/web_nothreads_debug.zip
+  cp ../godot-source/bin/godot.web.template_release.wasm32.nothreads.zip ./templates/web_nothreads_release.zip
 
   pushd templates
-    for zipfile in web_dlink_nothreads_debug.zip web_dlink_nothreads_release.zip; do
+    for zipfile in web_nothreads_debug.zip web_nothreads_release.zip; do
       dir="${zipfile%.zip}"
 
       mkdir -p $dir
