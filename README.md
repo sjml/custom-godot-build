@@ -1,4 +1,4 @@
-Cross-compiling Godot is a big pain, but I want an easy way to have export templates that incorporate certain changes. (At the time of this writing, a pull request.)
+Cross-compiling Godot is a big pain, but I want an easy way to have export templates that incorporate certain changes. (At the time of this writing, a pull request and an additional engine module.)
 
 I wasted a bunch of time trying to set up local build environments, VMs, etc. Then I figured "just let GitHub Actions do it; they have a bunch of different build environments all ready to go." 
 
@@ -7,5 +7,4 @@ I wasted a bunch of time trying to set up local build environments, VMs, etc. Th
 ## Caveats
 * These are not (at the moment) general "usable for everyone" templates, but do what I need them to do for *my* project. But if I get motivated I could see myself making them more configurable. Maybe.
 * macOS builds are not signed; I'm just removing the quarantine flag after I download in my project, but whenever I pay for an Apple dev account again, I'll add proper signing here.
-* Doesn't do Windows build because I currently have no way of testing them.
 

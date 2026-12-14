@@ -8,7 +8,7 @@
 			"modules/sqlite": {
 				"label": "godot-sqlite",
 				"repo": "https://github.com/sjml/godot-sqlite-module",
-				"commit": "38937a6",
+				"commit": "d18a8f1",
 				"has_submodules": true
 			}
 		},
