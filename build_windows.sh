@@ -7,6 +7,17 @@ cd "$(dirname "$0")"
 GODOT_COMMIT=$(jq --raw-output '.godot_commit' ./config.json)
 PULL_PATCHES=$(jq --raw-output '.pulls[]' ./config.json)
 FILE_PATCHES=$(jq --raw-output '.patches[]' ./config.json)
+mapfile -t REMOTE_REPOS < <(
+  jq -r '
+    .checkouts // {} | to_entries[] |
+    [
+      .key,
+      .value.repo,
+      .value.commit,
+      (.value.has_submodules // false | tostring)
+    ] | @tsv
+  ' config.json
+)
 
 GODOT_SOURCE_URL="https://github.com/godotengine/godot/archive/${GODOT_COMMIT}.tar.gz"
 
@@ -20,6 +31,15 @@ pushd godot-source
   done
   for p in $FILE_PATCHES; do
     patch -p1 < ../$p
+  done
+  for entry in "${REMOTE_REPOS[@]}"; do
+    IFS=$'\t' read -r dst repo commit has_submodules <<< "$entry"
+    rm -rf "$dst"
+    git clone "$repo" "$dst"
+    git -C "$dst" checkout --detach "$commit"
+    if [[ "$has_submodules" == "true" ]]; then
+      git -C "$dest" submodule update --init --recursive
+    fi
   done
 
   python misc/scripts/install_d3d12_sdk_windows.py

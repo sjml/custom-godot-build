@@ -1,8 +1,15 @@
 {
-    "godot_commit": "6b1d992",
-    "pulls": [
-        125865
-    ],
-    "patches": [],
-    "emscripten_version": "6.0.12"
+		"godot_commit": "6b1d992",
+		"pulls": [
+				125865
+		],
+		"patches": [],
+		"checkouts": {
+			"modules/sqlite": {
+				"repo": "https://github.com/sjml/godot-sqlite-module",
+				"commit": "257f7d7",
+				"has_submodules": true
+			}
+		},
+		"emscripten_version": "6.0.12"
 }
